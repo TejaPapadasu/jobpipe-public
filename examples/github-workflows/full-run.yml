@@ -1,0 +1,31 @@
+# Full run every 4 hours (config: schedule.full_run_cron, UTC). Keep the two lists in sync; a test checks it.
+# Never closer than schedule.min_poll_minutes (60) without asking Teja.
+name: full run
+
+on:
+  schedule:  # UTC; GitHub may start a scheduled run late, or drop it under heavy load
+    - cron: "17 2 * * *"
+    - cron: "17 6 * * *"
+    - cron: "17 10 * * *"
+    - cron: "17 14 * * *"
+    - cron: "17 18 * * *"
+    - cron: "17 22 * * *"
+  workflow_dispatch:
+    inputs:
+      args:
+        description: jobpipe arguments (for a test, add --dry-run or --limit N)
+        default: run
+        required: true
+
+concurrency:
+  group: jobpipe
+  cancel-in-progress: false
+
+jobs:
+  run:
+    # Schedules run only while the repo variable JOBPIPE_SCHEDULE is "on"; the Run workflow button always works.
+    if: github.event_name == 'workflow_dispatch' || vars.JOBPIPE_SCHEDULE == 'on'
+    uses: ./.github/workflows/_run.yml
+    with:
+      args: ${{ inputs.args || 'run' }}
+    secrets: inherit

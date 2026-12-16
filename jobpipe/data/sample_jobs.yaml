@@ -1,0 +1,24 @@
+# Sample jobs for `jobpipe run --dry-run --source fixture` and tests. Fictional postings.
+- {company: Anthropic, title: "Software Engineer, Early Career", location: "Seattle, WA", ats: greenhouse,
+   ats_job_id: "900001", board_token: anthropic, url: "https://job-boards.greenhouse.io/anthropic/jobs/900001",
+   description: "Build reliable backend services in Python for Claude products. Experience with distributed systems, REST APIs and cloud infrastructure. We sponsor visas."}
+- {company: Anthropic, title: "Senior Staff Accountant", location: "San Francisco, CA", ats: greenhouse,
+   ats_job_id: "900002", board_token: anthropic, url: "https://job-boards.greenhouse.io/anthropic/jobs/900002",
+   description: "Lead revenue accounting. CPA required."}
+- {company: OpenAI, title: "Research Engineer, Retrieval", location: "San Francisco", ats: ashby,
+   ats_job_id: "a-900003", board_token: openai, url: "https://jobs.ashbyhq.com/openai/a-900003",
+   description: "Improve retrieval and ranking for ChatGPT search. Python, PyTorch, embeddings, evaluation. 5+ years of experience preferred."}
+- {company: Example Robotics, title: "Machine Learning Engineer, New Grad", location: "Austin, TX",
+   url: "https://jobs.example.com/ml-new-grad", description: "Train and evaluate PyTorch models for perception. Python and SQL."}
+- {company: Example Bank, title: "Software Engineer I", location: "Dallas, TX",
+   url: "https://jobs.example.com/swe-1", description: "Java and SQL services. We are unable to sponsor employment visas now or in the future."}
+- {company: Example Defense, title: "Backend Software Engineer", location: "Washington, DC",
+   url: "https://jobs.example.com/backend", description: "Must be a U.S. citizen. Java, AWS."}
+- {company: Example Social, title: "Senior Backend Engineer", location: "Seattle, WA",
+   url: "https://jobs.example.com/senior", description: "8+ years of experience with Go and Kafka."}
+- {company: Example AI, title: "AI Engineer Intern (Spring 2027)", location: "Remote, US",
+   url: "https://jobs.example.com/ai-intern", description: "Build LLM agents and RAG pipelines in Python. Spring 2027 co-op/internship starting January 2027."}
+- {company: Example Europe, title: "Software Engineer", location: "London, UK",
+   url: "https://jobs.example.com/london", description: "Python services."}
+- {company: Example Marketing, title: "Marketing Manager", location: "New York, NY",
+   url: "https://jobs.example.com/marketing", description: "Own brand campaigns."}

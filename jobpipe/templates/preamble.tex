@@ -1,0 +1,51 @@
+% House style, copied verbatim from ReferenceResumeStyle/teja/TejaResume.tex (from \documentclass to
+% just before \begin{document}); tests/test_render.py catches drift. render.py adds the measuring bullet command.
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% ---- Font: Charter (swap the two lines below for a sans-serif look) ----------
+\usepackage{charter}                 % professional serif used on many resumes
+% \usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}  % <- sans option
+
+% ---- Base font size = 10.5pt (article only supports 10/11/12 natively) -------
+\usepackage{scrextend}
+\changefontsizes[13pt]{10.5pt}        % {baselineskip}{font size}
+
+\usepackage[left=0.5in,right=0.5in,top=0.36in,bottom=0.36in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}                     % no page numbers
+\raggedbottom                         % uniform spacing (no glue-stretch gaps)
+\setlength{\tabcolsep}{0pt}
+\setlength{\parindent}{0pt}           % fixes indented 2nd-entry bug
+\setlength{\emergencystretch}{2em}    % avoids overfull lines
+
+% ---- Section headings --------------------------------------------------------
+\titleformat{\section}
+  {\vspace{-2pt}\scshape\large}{}{0em}{}[\titlerule\vspace{0pt}]
+\titlespacing*{\section}{0pt}{3pt}{3pt}
+
+% ---- List defaults -----------------------------------------------------------
+\setlist[itemize]{leftmargin=0.16in, itemsep=0pt, topsep=4pt, parsep=0pt, after=\vspace{0pt}}
+
+% ---- Reusable entry commands -------------------------------------------------
+\newcommand{\entry}[4]{%
+  \vspace{1pt}
+  \begin{tabularx}{\textwidth}{@{}X@{}r@{}}
+    \textbf{#1} & #2 \\
+    \textit{#3} & \textit{#4} \\
+  \end{tabularx}\vspace{-4pt}}
+
+\newcommand{\project}[3]{%   #1=name  #2=tech  #3=date/link
+  \vspace{1pt}
+  \begin{tabularx}{\textwidth}{@{}X@{}r@{}}
+    \textbf{#1} \,{\small$|$}\, \textit{#2} & #3 \\
+  \end{tabularx}\vspace{-4pt}}
+
+\newcommand{\skillrow}[2]{\item[]\textbf{#1:} #2}

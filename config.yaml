@@ -1,0 +1,232 @@
+# jobpipe settings. Switches take only 1, 0, yes or no. Secrets never go here (use .env / Actions secrets).
+# Check this file with: jobpipe check-config
+
+profile:
+  path: profile.yaml            # your profile, read-only and gitignored (format: tests/fixtures/profile.yaml). CI gets it from the PROFILE_YAML secret
+
+llm:
+  backend: claude_code          # claude_code = your Enterprise seat via `claude -p`; mock = no Claude calls
+  screen_model: claude-haiku-5-5
+  tailor_model: claude-opus-5-5   # resumes and technical answers: the strongest model
+  answers_model: claude-opus-5-5
+  screen_effort: low
+  tailor_effort: high
+  answers_effort: high
+  timeout_seconds: 420
+  concurrency: 3
+
+role_types:                     # 1/yes = search, 0/no = ignore
+  general_swe: 1                # Software Engineer, SDE, Software Developer, MTS
+  backend: 1
+  frontend: 0
+  full_stack: 1
+  mobile_ios: 0
+  mobile_android: 0
+  embedded_firmware: 0
+  systems_software: 0           # OS, kernel, drivers, low-level
+  networking_software: 0
+  distributed_systems: 1
+  infrastructure_platform: 1
+  cloud_engineer: 0
+  devops: 1
+  site_reliability: 1           # SRE, production engineering
+  developer_tools: 0
+  compilers_toolchains: 0
+  performance_engineer: 0
+  database_storage: 0
+  security_engineer: 0
+  data_engineer: 1
+  ml_engineer: 1
+  ai_llm_engineer: 1            # applied AI, LLM apps, agents
+  ml_infrastructure_mlops: 1
+  research_engineer: 0
+  data_scientist: 0
+  qa_sdet: 0
+  graphics_gaming: 0
+  ar_vr: 0
+  robotics_autonomy: 0
+  hpc_scientific: 0
+  blockchain_web3: 0
+  quant_developer: 1
+  solutions_sales_engineer: 0
+  forward_deployed_engineer: 1
+  support_engineer: 0
+  developer_advocate: 0
+  technical_program_manager: 0
+  product_manager_technical: 0
+  applied_scientist: 0
+  research_scientist: 0
+  search_ranking_recsys: 1
+  ai_evals_safety: 1
+
+seniority_levels:
+  internship: 1
+  co_op: 1
+  new_grad_entry: 1
+  residency_fellowship: 1
+  mid_level: 0
+  senior: 0
+  staff_plus: 0
+
+locations:
+  countries: [US]
+  preferred: [San Francisco, Bay Area, New York]   # example: places listed first
+  remote: any                   # any | hybrid_or_remote | remote_only
+  keep_unknown_location: yes
+
+filters:
+  include_keywords: []
+  exclude_keywords: []
+  exclude_title_keywords: []
+  max_age_days: 2               # postings older than this are ignored entirely, from every company and source
+
+dealbreakers:                   # a job that hits one is skipped, whatever the company. Switch off the ones that don't apply to you
+  no_cpt_opt: yes               # says it won't take CPT/OPT or F-1 students. "No visa sponsorship" alone is NOT skipped (flag only)
+  citizens_only: yes            # US citizens only
+  us_person_only: yes           # ITAR / US persons only (citizens, green-card holders, refugees, asylees)
+  security_clearance: yes       # a clearance the role requires (not one that is "preferred" or "beneficial")
+  return_to_school: yes         # an internship that requires returning to school after it, when it starts after timeline.fulltime_graduation
+  too_many_years: no
+  max_years_required: 3
+
+screen:
+  skip_threshold: 40            # fit below this -> skip (every company)
+  base_coverage_threshold: 0.75 # base resume covers this much -> base, else tailor (ignored while tailor_all is on)
+  tailor_all: yes               # trial from 2026-10-31: every job that passes the screen gets a tailored resume
+  notify_fit_threshold: 80
+  max_screen_per_run: 80        # jobs beyond this wait, unwritten, for the next run
+  max_tailor_per_run: 15        # the highest fits are tailored first; the rest get the base resume now and a tailored one on a later run
+  description_max_chars: 12000
+
+timeline:                       # EXAMPLE values: replace with your own dates (YYYY-MM or YYYY-MM-DD)
+  internship_earliest_start: "2030-01"
+  internship_graduation: "2030-08"
+  fulltime_earliest_start: "2030-06-01"
+  fulltime_graduation: "2030-05"
+
+# candidate:
+#   work_authorization: "..."   # optional: your work-authorization status, told to the screen so it can flag conflicts
+
+answers:                        # technical questions only; name, visa, dates and the like are left to you
+  mode: eager                   # eager = draft at run time; on_review = only when you set status to Reviewing
+  max_answer_chars: 1200
+
+resume:
+  variants_file: resume_variants.yaml
+  house_style_tex: ReferenceResumeStyle/teja/TejaResume.tex   # resumes copy this style exactly (Teja's house style)
+  show_gpa: no                  # yes = show a strong GPA under the degree
+  default_variant: swe
+  variant_for_role:
+    ai_llm_engineer: ai-engineer
+    ai_evals_safety: ai-engineer
+    forward_deployed_engineer: ai-engineer
+    search_ranking_recsys: ai-engineer
+    research_engineer: ai-engineer
+    ml_engineer: ml-engineer
+    ml_infrastructure_mlops: ml-engineer
+    applied_scientist: ml-engineer
+    robotics_autonomy: robotics
+  char_budget: 5800              # pre-check only; the real test is the compiled page count
+  out_dir: out
+  file_pattern: "{name}_{company}_{role}_{date}.pdf"
+  # Every resume shows your city (profile identity.location) on the contact line, and each entry's `city`
+  # in place of its location. A profile without identity.location makes no resume.
+
+companies:
+  # --- public ATS boards (polled directly) ---
+  - {name: Anthropic, ats: greenhouse, board_token: anthropic}
+  - {name: OpenAI, ats: ashby, board_token: openai}
+  # xAI removed 2026-12-15 (Teja): its Greenhouse board (xai) returns 404. Its jobs still come through Simplify and alerts.
+  - {name: SpaceX, ats: greenhouse, board_token: spacex}
+  - {name: Neuralink, ats: greenhouse, board_token: neuralink}
+  - {name: Jane Street, ats: greenhouse, board_token: janestreet}
+  - {name: Hudson River Trading, ats: greenhouse, board_token: wehrtyou}
+  - {name: Jump Trading, ats: greenhouse, board_token: jumptrading}
+  - {name: Five Rings, ats: greenhouse, board_token: fiveringsllc}
+  - {name: Tower Research, ats: greenhouse, board_token: towerresearchcapital}
+  - {name: Databricks, ats: greenhouse, board_token: databricks}
+  - {name: Palantir, ats: lever, board_token: palantir}
+  - {name: Snowflake, ats: ashby, board_token: snowflake}
+  # --- custom career sites: official alert emails + JSearch backstop ---
+  - {name: Microsoft, ats: alerts_only, careers_url: "https://apply.careers.microsoft.com/careers"}
+  # Direct polling (robots.txt allows /api/pcsx; checked 2026-10-26). To turn on, replace the line above with:
+  # - {name: Microsoft, ats: eightfold, site: "https://apply.careers.microsoft.com", domain: microsoft.com,
+  #    search_terms: [software engineer new grad, software engineer intern, machine learning engineer, AI engineer]}
+  - {name: Google, ats: alerts_only, careers_url: "https://www.google.com/about/careers/applications/jobs/results"}
+  - {name: Apple, ats: alerts_only, careers_url: "https://jobs.apple.com"}
+  - {name: Amazon, ats: alerts_only, careers_url: "https://www.amazon.jobs"}
+  - {name: Meta, ats: alerts_only, careers_url: "https://www.metacareers.com/jobs"}
+  - {name: Netflix, ats: alerts_only, careers_url: "https://explore.jobs.netflix.net/careers"}
+  # Same Eightfold site type as Microsoft (robots.txt allows /api/pcsx). To turn on, replace the line above with:
+  # - {name: Netflix, ats: eightfold, site: "https://explore.jobs.netflix.net", domain: netflix.com,
+  #    search_terms: [software engineer, machine learning engineer]}
+  - {name: Tesla, ats: alerts_only, careers_url: "https://www.tesla.com/careers/search"}
+  - {name: Oracle, ats: alerts_only, careers_url: "https://careers.oracle.com"}
+  - {name: X, ats: alerts_only, careers_url: "https://careers.x.com", jsearch_query: "software engineer at X Corp"}
+  - {name: The Boring Company, ats: alerts_only, careers_url: "https://www.boringcompany.com/careers"}
+  - {name: Citadel, ats: alerts_only, careers_url: "https://www.citadel.com/careers"}
+  - {name: Citadel Securities, ats: alerts_only, careers_url: "https://www.citadelsecurities.com/careers"}
+  - {name: Optiver, ats: greenhouse, board_token: optiverus}
+  - {name: NVIDIA, ats: alerts_only, careers_url: "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"}
+  # Direct polling on Workday: robots.txt allows /NVIDIAExternalCareerSite/ and doesn't cover the /wday/cxs API, and
+  # the terms don't mention automated access (checked 2026-11-24). But NVIDIA's Cloudflare answered 429 after a test
+  # burst of ~30 searches and kept answering 429 to jobpipe for over 20 minutes, so it's off; retry later, gently.
+  # The US engineering listing is read newest first, down to the age limit; facet names as the site shows them.
+  # To turn on, replace the line above with:
+  # - {name: NVIDIA, ats: workday, site: "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
+  #    facets: {locationHierarchy1: [United States],
+  #             jobFamilyGroup: [Engineering, Univ Employment, Research, IT - Information Technology, Professional Services]}}
+
+jsearch:
+  enabled: yes                  # needs JSEARCH_API_KEY; skipped quietly without it
+  provider: rapidapi            # rapidapi | openwebninja
+  date_posted: week
+  country: us
+  max_calls_per_run: 2          # free tier is small: queries rotate across runs and responses are cached
+  monthly_call_budget: 180
+  cache_hours: 12
+  company_backstop: yes         # also rotate through one query per alerts-only company in the list above
+  queries:
+    - software engineer new grad
+    - software engineer intern
+    - machine learning engineer new grad
+    - AI engineer entry level
+
+simplify:                       # Simplify's curated lists on GitHub: free, no key, updated daily
+  enabled: yes
+  cache_hours: 3
+  terms: [Summer 2027]           # internship terms to keep (example); no-term postings are kept
+  lists:
+    - {name: internships, repo: SimplifyJobs/Summer2027-Internships}
+    - {name: new-grad, repo: SimplifyJobs/New-Grad-Positions}
+
+gmail:
+  enabled: no                   # needs Google set up (README step 1)
+  window_days: 3
+  max_messages: 50
+  parsers:
+    - {name: linkedin, kind: linkedin, from_contains: [jobalerts-noreply@linkedin.com, jobs-noreply@linkedin.com]}
+    - {name: microsoft, kind: generic, company: Microsoft, from_contains: [microsoft.com]}
+
+google:
+  enabled: no                   # yes after `jobpipe google-setup` (README step 1); off = CSV files in out/sheet
+  sheet_title: jobpipe
+  sheet_id: ""                  # printed by `jobpipe google-setup`
+  drive_folder_name: jobpipe resumes
+  drive_folder_id: ""           # printed by `jobpipe google-setup`
+
+notify:
+  enabled: no                   # needs NTFY_TOPIC
+  server: https://ntfy.sh
+  quiet_hours: {start: "23:00", end: "07:00", tz: America/Los_Angeles}
+  max_batch_items: 15
+
+http:
+  user_agent: "jobpipe/0.1 (personal job search; read-only)"
+  per_host_delay_seconds: 1.0
+  timeout_seconds: 30
+  max_retries: 3
+
+schedule:
+  min_poll_minutes: 60          # never schedule runs closer than this
+  full_run_cron: ["17 2 * * *", "17 6 * * *", "17 10 * * *", "17 14 * * *", "17 18 * * *", "17 22 * * *"]   # every 4 hours (UTC)

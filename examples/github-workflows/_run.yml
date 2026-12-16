@@ -1,0 +1,66 @@
+# Shared job for the scheduled workflows. Called by full-run.yml and prune.yml.
+name: jobpipe run (shared)
+
+on:
+  workflow_call:
+    inputs:
+      args:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      JSEARCH_API_KEY: ${{ secrets.JSEARCH_API_KEY }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      TECTONIC_CACHE_DIR: /home/runner/.cache/Tectonic  # the path the cache step saves
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Claude Code CLI (runs on the Enterprise seat via CLAUDE_CODE_OAUTH_TOKEN)
+        run: npm install -g @anthropic-ai/claude-code@2.1.316
+      - uses: wtfjoke/setup-tectonic@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Cache tectonic packages
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/.cache/Tectonic
+          key: tectonic-${{ hashFiles('jobpipe/templates/preamble.tex') }}
+      - name: Restore local state (disposable; durable state lives in the Sheet's _state tab)
+        uses: actions/cache@v4
+        with:
+          path: state
+          key: jobpipe-state-${{ github.run_id }}
+          restore-keys: jobpipe-state-
+      - run: pip install -e .
+      - name: Write profile.yaml from the PROFILE_YAML secret (the repo never holds a copy)
+        env:
+          PROFILE_YAML: ${{ secrets.PROFILE_YAML }}
+        run: |
+          test -n "$PROFILE_YAML" || { echo "PROFILE_YAML secret is missing"; exit 1; }
+          printf '%s\n' "$PROFILE_YAML" > "$RUNNER_TEMP/profile.yaml"
+          echo "JOBPIPE_PROFILE=$RUNNER_TEMP/profile.yaml" >> "$GITHUB_ENV"
+      - run: jobpipe check-config
+      - name: jobpipe ${{ inputs.args }}
+        env:
+          ARGS: ${{ inputs.args }}  # through env, never pasted into the script
+        run: |
+          set -f
+          jobpipe $ARGS

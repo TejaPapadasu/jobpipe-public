@@ -1,0 +1,79 @@
+# Title synonyms per role type. Matching is case-insensitive on whole words.
+# A title can match several role types; it passes if any of them is selected in config.yaml.
+# Prefix a phrase with "re:" to write a raw regular expression.
+# Titles that match nothing but look technical (e.g. "Member of Technical Staff II") go to the Claude screen,
+# which classifies them.
+
+roles:
+  general_swe: [software engineer, software developer, software development engineer, sde, swe,
+                member of technical staff, mts, programmer, application engineer, applications engineer,
+                product engineer, software engineering, engineer i, "re:\\bsde ?i{1,2}\\b",
+                "re:\\bengineer\\b.*\\bsoftware\\b"]
+  backend: [backend, back end, back-end, server engineer, api engineer, services engineer, platform backend]
+  frontend: [frontend, front end, front-end, ui engineer, web engineer, javascript engineer]
+  full_stack: [full stack, full-stack, fullstack]
+  mobile_ios: [ios, swift engineer, apple platforms]
+  mobile_android: [android, kotlin engineer]
+  embedded_firmware: [embedded, firmware, microcontroller, rtos, bare metal]
+  systems_software: [systems software, systems engineer, kernel, operating systems, os engineer, drivers, low level,
+                     low-level, linux kernel]
+  networking_software: [network software, networking, network engineer, sdn, protocols engineer]
+  distributed_systems: [distributed systems, distributed, scalability, storage systems, consensus]
+  infrastructure_platform: [infrastructure, platform engineer, platform engineering, infra, core platform,
+                            compute platform, developer platform]
+  cloud_engineer: [cloud engineer, cloud infrastructure, cloud platform, aws engineer, gcp engineer, azure engineer]
+  devops: [devops, dev ops, build engineer, release engineer, ci/cd, deployment engineer, agentops]
+  site_reliability: [site reliability, sre, production engineer, production engineering, reliability engineer]
+  developer_tools: [developer tools, developer productivity, devtools, developer experience, build systems,
+                    engineering productivity]
+  compilers_toolchains: [compiler, compilers, toolchain, toolchains, llvm, mlir]
+  performance_engineer: [performance engineer, performance engineering, optimization engineer, gpu performance,
+                         kernel performance]
+  database_storage: [database, databases, storage engineer, storage, data storage, query engine]
+  security_engineer: [security engineer, security engineering, appsec, application security, product security,
+                      infrastructure security, offensive security, detection engineer, security software]
+  data_engineer: [data engineer, data engineering, data platform, data infrastructure, analytics engineer, etl, data pipeline]
+  ml_engineer: [machine learning engineer, ml engineer, machine learning, ml, deep learning engineer,
+                computer vision engineer, perception engineer, mle]
+  ai_llm_engineer: [ai engineer, applied ai, llm, generative ai, genai, gen ai, ai agent, agents engineer,
+                    ai platform, ai software, ai applications, prompt engineer, conversational ai, ai product engineer]
+  ml_infrastructure_mlops: [ml infrastructure, ml infra, mlops, ml platform, machine learning infrastructure,
+                            machine learning platform, inference, training infrastructure, ml systems,
+                            model serving, gpu infrastructure, accelerator]
+  research_engineer: [research engineer, research software engineer, research engineering]
+  data_scientist: [data scientist, data science]
+  qa_sdet: [qa engineer, quality assurance, sdet, test engineer, test automation, software engineer in test, qa]
+  graphics_gaming: [graphics, rendering, game engineer, gameplay, game developer, gpu graphics, unreal, unity developer]
+  ar_vr: [ar/vr, augmented reality, virtual reality, mixed reality, xr engineer, spatial computing]
+  robotics_autonomy: [robotics, robot, autonomy, autonomous, self-driving, motion planning, controls engineer,
+                      control systems, perception]
+  hpc_scientific: [hpc, high performance computing, scientific computing, computational, simulation engineer]
+  blockchain_web3: [blockchain, web3, crypto, smart contract, solidity, defi]
+  quant_developer: [quant developer, quantitative developer, quantitative engineer, trading systems,
+                    low latency, algorithmic trading, quant, quantitative researcher, core developer, trading engineer,
+                    software engineer trading]
+  solutions_sales_engineer: [solutions engineer, sales engineer, solutions architect, pre-sales, presales,
+                             customer engineer]
+  forward_deployed_engineer: [forward deployed, forward-deployed, deployed engineer, fde, deployment strategist]
+  support_engineer: [support engineer, technical support, customer support engineer, escalation engineer]
+  developer_advocate: [developer advocate, developer relations, devrel, developer evangelist]
+  technical_program_manager: [technical program manager, tpm, program manager]
+  product_manager_technical: [product manager, technical product manager, product owner]
+  applied_scientist: [applied scientist, applied research scientist]
+  research_scientist: [research scientist, scientist, researcher]
+  search_ranking_recsys: [search, ranking, recommendation, recommender, recsys, retrieval, relevance, personalization,
+                          information retrieval]
+  ai_evals_safety: [evals, evaluation, evaluations, ai safety, alignment, trust and safety, model behavior,
+                    responsible ai, red team, interpretability, safeguards]
+
+seniority:
+  internship: [intern, internship, interns, summer analyst, summer associate]
+  co_op: [co-op, coop, co op]
+  new_grad_entry: [new grad, new graduate, university grad, university graduate, recent graduate, entry level,
+                   entry-level, early career, early-career, junior, graduate engineer, campus, associate engineer,
+                   associate software engineer, "re:\\b(engineer|developer|sde) i\\b", "re:\\bl3\\b"]
+  residency_fellowship: [residency, resident, fellowship, fellows, fellow, apprentice, apprenticeship]
+  mid_level: [mid-level, mid level, intermediate]
+  senior: [senior, sr, sr., "re:\\b(engineer|developer) (iii|iv)\\b", "re:\\bl5\\b"]
+  staff_plus: ["re:(?<!technical )\\bstaff\\b", principal, distinguished, lead, tech lead, head of, director, manager, vp, vice president,
+               chief, architect lead, "re:\\bl[6-9]\\b"]

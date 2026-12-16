@@ -1,0 +1,106 @@
+%==============================================================================
+%  House-style resume template (one page), with fictional example content.
+%  jobpipe copies the preamble below verbatim (jobpipe/templates/preamble.tex);
+%  tests/test_render.py catches drift. Font: Charter | Base size: 10.5pt
+%==============================================================================
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% ---- Font: Charter (swap the two lines below for a sans-serif look) ----------
+\usepackage{charter}                 % professional serif used on many resumes
+% \usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}  % <- sans option
+
+% ---- Base font size = 10.5pt (article only supports 10/11/12 natively) -------
+\usepackage{scrextend}
+\changefontsizes[13pt]{10.5pt}        % {baselineskip}{font size}
+
+\usepackage[left=0.5in,right=0.5in,top=0.36in,bottom=0.36in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}                     % no page numbers
+\raggedbottom                         % uniform spacing (no glue-stretch gaps)
+\setlength{\tabcolsep}{0pt}
+\setlength{\parindent}{0pt}           % fixes indented 2nd-entry bug
+\setlength{\emergencystretch}{2em}    % avoids overfull lines
+
+% ---- Section headings --------------------------------------------------------
+\titleformat{\section}
+  {\vspace{-2pt}\scshape\large}{}{0em}{}[\titlerule\vspace{0pt}]
+\titlespacing*{\section}{0pt}{3pt}{3pt}
+
+% ---- List defaults -----------------------------------------------------------
+\setlist[itemize]{leftmargin=0.16in, itemsep=0pt, topsep=4pt, parsep=0pt, after=\vspace{0pt}}
+
+% ---- Reusable entry commands -------------------------------------------------
+\newcommand{\entry}[4]{%
+  \vspace{1pt}
+  \begin{tabularx}{\textwidth}{@{}X@{}r@{}}
+    \textbf{#1} & #2 \\
+    \textit{#3} & \textit{#4} \\
+  \end{tabularx}\vspace{-4pt}}
+
+\newcommand{\project}[3]{%   #1=name  #2=tech  #3=date/link
+  \vspace{1pt}
+  \begin{tabularx}{\textwidth}{@{}X@{}r@{}}
+    \textbf{#1} \,{\small$|$}\, \textit{#2} & #3 \\
+  \end{tabularx}\vspace{-4pt}}
+
+\newcommand{\skillrow}[2]{\item[]\textbf{#1:} #2}
+
+%==============================================================================
+\begin{document}
+
+% ----------------------------------- HEADER -----------------------------------
+\begin{center}
+  {\Huge \scshape Jane Doe} \\ \vspace{2pt}
+  \href{mailto:jane.doe@example.com}{jane.doe@example.com} $|$
+  +1 (555) 555-0100 $|$
+  Springfield, USA $|$
+  \href{https://www.linkedin.com/in/example}{LinkedIn} $|$
+  \href{https://github.com/example}{GitHub}
+\end{center}
+
+% --------------------------------- EDUCATION ----------------------------------
+\section{Education}
+\entry{Example University}{Springfield, USA}
+      {M.S. in Computer Science}{2028 -- 2030}
+\entry{Sample Institute of Technology}{Shelbyville, USA}
+      {B.S. in Computer Engineering}{2024 -- 2028}
+\vspace{1pt}
+% --------------------------------- SKILLS -------------------------------------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0in, label={}, itemsep=0pt, topsep=1pt]
+  \skillrow{Languages}{Python, Java, Go, SQL}
+  \skillrow{Frameworks \& Cloud}{Docker, Kubernetes, AWS, PostgreSQL, Redis, Kafka}
+  \skillrow{ML / AI}{PyTorch, scikit-learn, LLM APIs}
+\end{itemize}
+
+% --------------------------------- EXPERIENCE ---------------------------------
+\section{Experience}
+\entry{Acme Corp}{Jun 2029 -- Aug 2029}
+      {Software Engineer Intern}{Springfield, USA}
+\begin{itemize}
+  \item Built an order-tracking service in Go and PostgreSQL that replaced a nightly batch job with live updates
+  \item Cut p95 API latency by 40\% by adding a Redis cache in front of the slowest read paths
+\end{itemize}
+
+% ---------------------------------- PROJECTS ----------------------------------
+\section{Projects}
+\project{Example Search Engine}{Python, PyTorch, FAISS}{\href{https://github.com/example}{GitHub}}
+\begin{itemize}
+  \item Built semantic search over 10,000 documents with sentence embeddings and a FAISS index
+\end{itemize}
+
+% --------------------------- AWARDS & PUBLICATIONS ----------------------------
+\section{Awards \& Publications}
+\begin{itemize}
+  \item \textbf{Example Hackathon:} First place of 50 teams.
+\end{itemize}
+
+\end{document}

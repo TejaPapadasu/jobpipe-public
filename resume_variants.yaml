@@ -1,0 +1,78 @@
+# Base resumes: selection and order only, drawn from profile.yaml records (bullets are 0-based indexes
+# into each record's bullets). Bullets are one line: a bullet too long for one line uses its checked short
+# version from condensed_bullets.yaml. Bullets listed under `long` (at most 3 per resume) may run two lines.
+# The renderer cuts the lowest-ranked bullets until the resume fits one page, so list extra bullets last.
+# Skill items must exist in profile.yaml (skills or a record's tools).
+#
+# `target` describes what employers in the variant's role family look for. Once per profile version, Opus
+# tailors the variant to it (truth-checked like any tailored resume), and that becomes the base resume. The
+# hand-picked selection below is Opus's starting point, and the fallback if that step fails. `focus` lists
+# the technologies to bold first.
+#
+# EXAMPLE: the selections below use the synthetic profile in tests/fixtures/profile.yaml (records acme-intern,
+# chat-system and rag-search). Replace them with your own profile's record IDs.
+
+variants:
+  swe:
+    target: >-
+      Software engineering intern and new-grad roles (general software, backend and distributed systems). These
+      teams look for strong CS fundamentals; production-quality code in Java, Python or C++; building and scaling
+      backend services and REST APIs; distributed systems and message queues; cloud infrastructure; SQL and NoSQL
+      databases; testing, CI/CD and performance measurement; and clear ownership with measurable impact.
+    focus: [Java, Python, MongoDB, RabbitMQ, WebSocket, SQL]
+    experience:
+      - {id: acme-intern, bullets: [0, 1]}
+    projects:
+      - {id: chat-system, bullets: [0, 1], long: [0]}
+      - {id: rag-search, bullets: [0, 1]}
+    skills:
+      - {label: Languages, items: [Python, Java, SQL]}
+      - {label: "Frameworks & Cloud", items: ["AWS (EC2, S3)", Docker, Git, Linux/Unix, REST APIs]}
+    awards: [[ml-challenge], [pub-one]]
+
+  ai-engineer:
+    target: >-
+      AI and LLM engineering intern and new-grad roles, building applications on large language models. These
+      teams look for LLM application development (RAG, semantic search, embeddings, vector databases); evaluating
+      LLM systems for accuracy, grounding, latency and safety; Python and model API integration; data pipelines;
+      shipping AI features to production on cloud; and solid software engineering with testing.
+    focus: [RAG, ChromaDB, Python, OpenAI API, GPT-4o]
+    experience:
+      - {id: acme-intern, bullets: [0, 1]}
+    projects:
+      - {id: rag-search, bullets: [0, 1]}
+      - {id: chat-system, bullets: [0, 1]}
+    skills:
+      - {label: Languages, items: [Python, Java, SQL]}
+      - {label: "ML / AI", items: [PyTorch, "LLMs (GPT-4o)", "RAG / semantic search (embeddings)"]}
+    awards: [[ml-challenge], [pub-one]]
+
+  ml-engineer:
+    target: >-
+      Machine learning engineering intern and new-grad roles. These teams look for training and evaluating ML
+      models, rigorous metrics and experiments; Python data pipelines; deploying ML in production on cloud with
+      SQL and NoSQL data stores; and strong software engineering with testing and reproducibility.
+    focus: [PyTorch, Python, ChromaDB, SQL]
+    experience:
+      - {id: acme-intern, bullets: [0, 1]}
+    projects:
+      - {id: rag-search, bullets: [0, 1]}
+      - {id: chat-system, bullets: [1, 0]}
+    skills:
+      - {label: Languages, items: [Python, Java, SQL]}
+      - {label: "ML / AI", items: [PyTorch, "LLMs (GPT-4o)"]}
+    awards: [[ml-challenge], [pub-one]]
+
+  robotics:
+    target: >-
+      Robotics and embedded software intern and new-grad roles. These teams look for C++ and firmware; control
+      systems; sensors and simulation; IoT connectivity and Linux; and hardware-software integration and testing.
+    focus: [Python, Java]
+    experience:
+      - {id: acme-intern, bullets: [0, 1]}
+    projects:
+      - {id: chat-system, bullets: [0, 1]}
+    skills:
+      - {label: Languages, items: [Python, Java, SQL]}
+      - {label: "Frameworks & Cloud", items: ["AWS (EC2, S3)", Docker, Linux/Unix]}
+    awards: [[ml-challenge]]

@@ -1,0 +1,26 @@
+# Daily Sheet cleanup (Teja, 2026-11-23): prune-sheet --apply deletes rows for postings past the age limits or no
+# longer open, in All Jobs, Answer Drafts and Skipped Jobs. Rows Teja worked on (status, notes, applied) are kept.
+name: daily prune
+
+on:
+  schedule:  # UTC, before the first full run of the day; GitHub may start a scheduled run late, or drop it
+    - cron: "47 12 * * *"
+  workflow_dispatch:
+    inputs:
+      args:
+        description: jobpipe arguments (drop --apply to see what would be deleted)
+        default: prune-sheet --apply
+        required: true
+
+concurrency:
+  group: jobpipe
+  cancel-in-progress: false
+
+jobs:
+  run:
+    # Schedules run only while the repo variable JOBPIPE_SCHEDULE is "on"; the Run workflow button always works.
+    if: github.event_name == 'workflow_dispatch' || vars.JOBPIPE_SCHEDULE == 'on'
+    uses: ./.github/workflows/_run.yml
+    with:
+      args: ${{ inputs.args || 'prune-sheet --apply' }}
+    secrets: inherit

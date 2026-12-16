@@ -1,0 +1,49 @@
+# Synthetic test profile for the tests: a made-up person with made-up contact details.
+identity:
+  full_name: Test Person
+  headline: Software Engineer
+  email: test.person@example.com
+  phone: "+1 (555) 010-0199"
+  location: "Seattle, WA"
+  origin: Testland
+  links: {linkedin: "https://www.linkedin.com/in/test", github: "https://github.com/test", portfolio: TBD}
+about:
+  summary: Engineer who builds reliable systems.
+education:
+  - {id: ms-cs, institution: Example University, degree: MS in Computer Science, start: 2025, end: 2027, gpa: 4.0/4.0,
+     coursework: [{name: Distributed Systems, category: CS}]}
+experience:
+  - id: acme-intern
+    org: Acme Research
+    title: AI Research Assistant
+    start: 2026-01
+    end: 2026-04
+    tools: [Python, "GPT-4o", Hugo]
+    bullets:
+      - "Structured data for 3,000+ brands into a knowledge graph via a Python pipeline using GPT-4o annotations."
+      - "Doubled archive coverage from 160k to 320k pages for 170 brands."
+projects:
+  - id: chat-system
+    title: Distributed Chat System
+    date: 2025-Fall
+    tools: [Java, WebSocket, MongoDB, RabbitMQ]
+    bullets:
+      - "Designed a fan-out architecture decoupling WebSocket broadcast from MongoDB persistence."
+      - "Achieved a 240% increase in write throughput scaling from 1 to 4 instances."
+  - id: rag-search
+    title: RAG Search
+    date: 2026-Spring
+    tools: [Python, ChromaDB, OpenAI API]
+    bullets:
+      - "Built a RAG system over 50,000 papers with ChromaDB and cosine re-ranking."
+      - "Reached an NDCG@10 of 0.977 across 100 queries."
+achievements:
+  - {id: ml-challenge, title: "ML Challenge — 40th of 74,000+", year: 2024, detail: "Ranked 40th."}
+publications:
+  - {id: pub-one, title: "A Test Paper", venue: IEEE Test 2026, year: 2026, status: Accepted}
+  - {id: pub-two, title: "Another Test Paper", venue: IEEE Other 2026, year: 2026, status: Accepted}
+skills:
+  languages: [Python, Java, SQL]
+  frameworks_tools: ["AWS (EC2, S3)", Docker, Git, Linux/Unix, REST APIs]
+  ml_ai: [PyTorch, "LLMs (GPT-4o)", "RAG / semantic search (embeddings)"]
+  concepts: [System Design, Unit Testing]

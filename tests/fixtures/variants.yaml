@@ -1,0 +1,18 @@
+variants:
+  swe:
+    target: Software engineering roles in backend and distributed systems, with AWS and SQL.
+    focus: [AWS, Python]
+    experience: [{id: acme-intern, bullets: [0, 1]}]
+    projects:
+      - {id: chat-system, bullets: [0, 1]}
+      - {id: rag-search, bullets: [0, 1]}
+    skills:
+      - {label: Languages, items: [Python, Java, SQL]}
+      - {label: Tools, items: [Docker, Git, "AWS (EC2, S3)"]}
+    awards: [[ml-challenge], [pub-one]]
+  ai-engineer:
+    target: AI engineering roles building RAG and LLM applications.
+    experience: [{id: acme-intern, bullets: [0]}]
+    projects: [{id: rag-search, bullets: [0, 1]}]
+    skills: [{label: ML / AI, items: [PyTorch, LLMs & RAG]}]
+    awards: [[ml-challenge]]
